@@ -1,0 +1,1537 @@
+
+######## sprite 21 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(arrow_mc, "arrow");
+    component.registerSkinElement(face_mc, "face");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 31 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(arrow_mc, "arrow");
+    component.registerSkinElement(face_mc, "face");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 40 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(arrow_mc, "foregroundDisabled");
+    component.registerSkinElement(face_mc, "face");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 41 frame 1 DoAction
+    stop();
+
+######## sprite 41 frame 2 DoAction
+    stop();
+
+######## sprite 41 frame 3 DoAction
+    stop();
+
+######## sprite 48 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 55 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(face_mc, "face");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 60 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+
+######## sprite 61 frame 1 DoAction
+    stop();
+
+######## sprite 69 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(arrow_mc, "arrow");
+    component.registerSkinElement(face_mc, "face");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 77 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(arrow_mc, "arrow");
+    component.registerSkinElement(face_mc, "face");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 85 frame 1 DoAction
+    var component = _parent._parent;
+    component.registerSkinElement(arrow_mc, "foregroundDisabled");
+    component.registerSkinElement(face_mc, "face");
+    component.registerSkinElement(shadow_mc, "shadow");
+    component.registerSkinElement(darkshadow_mc, "darkshadow");
+    component.registerSkinElement(highlight_mc, "highlight");
+    component.registerSkinElement(highlight3D_mc, "highlight3D");
+
+######## sprite 86 frame 1 DoAction
+    stop();
+
+######## sprite 86 frame 2 DoAction
+    stop();
+
+######## sprite 86 frame 3 DoAction
+    stop();
+
+######## sprite 89 frame 1 DoAction
+    var component = _parent;
+    component.registerSkinElement(track_mc, "scrollTrack");
+
+######## sprite 105 frame 1 onClipEvent(0x200) char=90 name=
+    _targetInstanceName = "scores_txt";
+    horizontal = false;
+
+######## sprite 108 frame 1 DoAction
+    trace(("Final?: " + _level0.score_int));
+    score_str = ("final score: " + _level0.score_int);
+    trace(score_str);
+    kill_btn.useHandCursor = false;
+    kill_btn.onRollOver = function () {
+
+    };
+
+######## sprite 108 frame 20 DoAction
+    _level0.clearBallsStillStanding();
+    loaded_xml = new XML();
+    loaded_xml.onLoad = function () {
+        _level0.html_str = "<center>";
+        i = 0;
+        if ((i < this.childNodes.length)) {   // @191588, else -> 191779
+            var score = this.childNodes[i].attributes.score;
+            if ((!(score == undefined))) {   // @191640, else -> 191764
+                _level0.html_str = (_level0.html_str + ((((((i + 1) + ".) ") + this.childNodes[i].attributes.score) + "  ") + this.childNodes[i].attributes.name) + "<br>"));
+            }
+            i = (i + 1);
+            continue; // loop back to 191562
+        }
+        _level0.html_str = (_level0.html_str + "</center>");
+        gotoFrame(21);
+        play();
+    };
+    loaded_xml.url_str = ((("getScores.php?name=" + _level0.playerName_str) + "&score=") + _level0.score_int);
+    beta = false;
+    if (beta) {   // @191871, else -> 191900
+        loaded_xml.url_str = ("http://www.ochremedia.com/multimedia/11UP/" + loaded_xml.url_str);
+    }
+    loaded_xml.load(loaded_xml.url_str);
+    stop();
+
+######## sprite 108 frame 21 DoAction
+    hiScore_mc.scores_txt.html = true;
+    hiScore_mc.scores_txt.htmlText = _level0.html_str;
+    trace(("Setting HTML : " + _level0.html_str));
+
+######## sprite 108 frame 29 DoAction
+    playAgain_btn.onRelease = function () {
+        this._parent.gotoAndPlay("PlayAgain");
+    };
+    stop();
+
+######## sprite 108 frame 52 DoAction
+    _level0.gotoAndPlay("restart");
+    _level0.holder_mc.t_mc.unloadMovie();
+    stop();
+
+######## sprite 114 frame 1 DoAction
+    stop();
+
+######## button 117 on(rollOver) key=0
+    getValue(this);
+
+######## button 117 on(release) key=0
+    checkBall(this);
+
+######## sprite 150 frame 1 DoAction
+    stop();
+
+######## _root frame 1 DoAction
+    function trackLoading(progress_mc, motherLoad) {
+        progress_mc._xscale = 0;
+        trackloadMonitor = setInterval(loadMonitor, 10, progress_mc);
+    }
+    function loadMonitor(progress_mc) {
+        var total = _level0.getBytesTotal();
+        if ((total > 4)) {   // @199453, else -> 199572
+            var loaded = _level0.getBytesLoaded();
+            var perc = ((loaded / total) * 100);
+            progress_mc._xscale = perc;
+            if ((perc == 100)) {   // @199538, else -> 199572
+                trace("Killing interval");
+                clearInterval(trackloadMonitor);
+                gotoFrame(2);
+            }
+        }
+    }
+
+######## _root frame 1 DoAction
+    trackLoading(preloader_mc.bar_mc, preloader_mc.backingBar_mc, this);
+    stop();
+
+######## _root DoInitAction sprite 8
+    function FUIComponentClass() {
+        this.init();
+    }
+    FUIComponentClass.prototype = new MovieClip();
+    FUIComponentClass.prototype.init = function () {
+        this.enable = true;
+        this.focused = false;
+        this.useHandCursor = false;
+        this._accImpl = new Object();
+        this._accImpl.stub = true;
+        this.styleTable = new Array();
+        if ((_global.globalStyleFormat == undefined)) {   // @201536, else -> 201721
+            _global.globalStyleFormat = new FStyleFormat();
+            globalStyleFormat.isGlobal = true;
+            _global._focusControl = new Object();
+            _global._focusControl.onSetFocus = function (oldFocus, newFocus) {
+                oldFocus.myOnKillFocus();
+                newFocus.myOnSetFocus();
+            };
+            Selection.addListener(_global._focusControl);
+        }
+        if ((!(this._name == undefined))) {   // @201740, else -> 202215
+            this._focusrect = false;
+            this.tabEnabled = true;
+            this.focusEnabled = true;
+            this.tabChildren = false;
+            this.tabFocused = true;
+            if ((this.hostStyle == undefined)) {   // @201833, else -> 201867
+                globalStyleFormat.addListener(this);
+            } else {
+                this.styleTable = this.hostStyle;
+            }
+            this.deadPreview._visible = false;
+            r0 = 1;
+            this.deadPreview._height = r0;
+            this.deadPreview._width = r0;
+            this.methodTable = new Object();
+            this.keyListener = new Object();
+            this.keyListener.controller = this;
+            this.keyListener.onKeyDown = function () {
+                this.controller.myOnKeyDown();
+            };
+            this.keyListener.onKeyUp = function () {
+                this.controller.myOnKeyUp();
+            };
+            r0 = ENUM(this.styleFormat_prm);
+            if (!(r0 == null)) {   // @202154, else -> 202215
+                var i = r0;
+                this.setStyleProperty(i, this.styleFormat_prm[i]);
+                continue; // loop back to 202145
+            }
+        }
+    };
+    FUIComponentClass.prototype.setEnabled = function (enabledFlag) {
+        if (!(arguments.length > 0)) {   // @202286, else -> 202301
+        } else {
+        }
+        "enable"[true] = enabledFlag;
+        r0 = enabledFlag;
+        this.focusEnabled = r0;
+        this.tabEnabled = r0;
+        if ((!this.enable && this.focused)) {   // @202375, else -> 202399
+            Selection.setFocus(undefined);
+        }
+        // left on stack: this
+    };
+    FUIComponentClass.prototype.getEnabled = function () {
+        return this.enable;
+    };
+    FUIComponentClass.prototype.setSize = function (w, h) {
+        this.width = w;
+        this.height = h;
+        this.focusRect.removeMovieClip();
+    };
+    FUIComponentClass.prototype.setChangeHandler = function (chng, obj) {
+        if (!(obj == undefined)) {   // @202580, else -> 202596
+        } else {
+        }
+        "handlerObj"[obj] = this._parent;
+        this.changeHandler = chng;
+        // left on stack: this
+    };
+    FUIComponentClass.prototype.invalidate = function (methodName) {
+        this.methodTable[methodName] = true;
+        this.onEnterFrame = this.cleanUI;
+    };
+    FUIComponentClass.prototype.cleanUI = function () {
+        if (this.methodTable.setSize) {   // @202751, else -> 202803
+            this.setSize(this.width, this.height);
+        } else {
+            this.cleanUINotSize();
+        }
+        this.methodTable = new Object();
+        delete this.onEnterFrame;
+    };
+    FUIComponentClass.prototype.cleanUINotSize = function () {
+        r0 = ENUM(this.methodTable);
+        if (!(r0 == null)) {   // @202910, else -> 202951
+            var funct = r0;
+            this[funct]();
+            continue; // loop back to 202901
+        }
+    };
+    FUIComponentClass.prototype.drawRect = function (x, y, w, h) {
+        var inner = this.styleTable.focusRectInner.value;
+        var outer = this.styleTable.focusRectOuter.value;
+        if ((inner == undefined)) {   // @203051, else -> 203067
+            inner = 16777215;
+        }
+        if ((outer == undefined)) {   // @203079, else -> 203099
+            outer = 0;
+        }
+        this.createEmptyMovieClip("focusRect", 1000);
+        this.focusRect.controller = this;
+        this.focusRect.lineStyle(1, outer);
+        this.focusRect.moveTo(x, y);
+        this.focusRect.lineTo((x + w), y);
+        this.focusRect.lineTo((x + w), (y + h));
+        this.focusRect.lineTo(x, (y + h));
+        this.focusRect.lineTo(x, y);
+        this.focusRect.lineStyle(1, inner);
+        this.focusRect.moveTo((x + 1), (y + 1));
+        this.focusRect.lineTo(((x + w) - 1), (y + 1));
+        this.focusRect.lineTo(((x + w) - 1), ((y + h) - 1));
+        this.focusRect.lineTo((x + 1), ((y + h) - 1));
+        this.focusRect.lineTo((x + 1), (y + 1));
+    };
+    FUIComponentClass.prototype.pressFocus = function () {
+        this.tabFocused = false;
+        this.focusRect.removeMovieClip();
+        Selection.setFocus(this);
+    };
+    FUIComponentClass.prototype.drawFocusRect = function () {
+        this.drawRect(-2, -2, (this.width + 4), (this.height + 4));
+    };
+    FUIComponentClass.prototype.myOnSetFocus = function () {
+        this.focused = true;
+        Key.addListener(this.keyListener);
+        if (this.tabFocused) {   // @203992, else -> 204019
+            this.drawFocusRect();
+        }
+    };
+    FUIComponentClass.prototype.myOnKillFocus = function () {
+        this.tabFocused = true;
+        this.focused = false;
+        this.focusRect.removeMovieClip();
+        Key.removeListener(this.keyListener);
+    };
+    FUIComponentClass.prototype.executeCallBack = function () {
+        this.handlerObj[this.changeHandler](this);
+    };
+    FUIComponentClass.prototype.updateStyleProperty = function (styleFormat, propName) {
+        this.setStyleProperty(propName, styleFormat[propName], styleFormat.isGlobal);
+    };
+    FUIComponentClass.prototype.setStyleProperty = function (propName, value, isGlobal) {
+        if ((value == "")) {   // @204353, else -> 204363
+            return undefined;
+        }
+        var tmpValue = parseInt(value);
+        if (!isNaN(tmpValue)) {   // @204402, else -> 204416
+            value = tmpValue;
+        }
+        if (!(arguments.length > 2)) {   // @204439, else -> 204454
+        } else {
+        }
+        var false = isGlobal;
+        if ((this.styleTable[propName] == undefined)) {   // @204486, else -> 204552
+            this.styleTable[propName] = new Object();
+            this.styleTable[propName].useGlobal = true;
+        }
+        if ((this.styleTable[propName].useGlobal || !global)) {   // @204592, else -> 205145
+            this.styleTable[propName].value = value;
+            if ((this.setCustomStyleProperty(propName, value))) {   // @204655, else -> 204665
+            } else {
+                if ((propName == "embedFonts")) {   // @204678, else -> 204708
+                    this.invalidate("setSize");
+                } else {
+                    if ((propName.subString(0, 4) == "text")) {   // @204746, else -> 204885
+                        if ((this.textStyle == undefined)) {   // @204769, else -> 204798
+                            this.textStyle = new TextFormat();
+                        }
+                        var textProp = propName.subString(4, propName.length);
+                        this.textStyle[textProp] = value;
+                        this.invalidate("setSize");
+                    } else {
+                        r0 = ENUM(this.styleTable[propName].coloredMCs);
+                        if (!(r0 == null)) {   // @204920, else -> 205117
+                            var j = r0;
+                            var myColor = new Color(this.styleTable[propName].coloredMCs[j]);
+                            if ((this.styleTable[propName].value == undefined)) {   // @205010, else -> 205088
+                                var myTObj = {ra: "100", rb: "0", ga: "100", gb: "0", ba: "100", bb: "0", aa: "100", ab: "0"};
+                                myColor.setTransform(myTObj);
+                            } else {
+                                myColor.setRGB(value);
+                            }
+                            continue; // loop back to 204911
+                        }
+                    }
+                }
+            }
+            this.styleTable[propName].useGlobal = global;
+        }
+        // left on stack: "global"
+    };
+    FUIComponentClass.prototype.registerSkinElement = function (skinMCRef, propName) {
+        if ((this.styleTable[propName] == undefined)) {   // @205215, else -> 205281
+            this.styleTable[propName] = new Object();
+            this.styleTable[propName].useGlobal = true;
+        }
+        if ((this.styleTable[propName].coloredMCs == undefined)) {   // @205312, else -> 205354
+            this.styleTable[propName].coloredMCs = new Object();
+        }
+        this.styleTable[propName].coloredMCs[skinMCRef] = skinMCRef;
+        if ((!(this.styleTable[propName].value == undefined))) {   // @205424, else -> 205492
+            var myColor = new Color(skinMCRef);
+            myColor.setRGB(this.styleTable[propName].value);
+        }
+    };
+    _global.FStyleFormat = function () {
+        this.nonStyles = {listeners: true, isGlobal: true, isAStyle: true, addListener: true, removeListener: true, nonStyles: true, applyChanges: true};
+        this.listeners = new Object();
+        this.isGlobal = false;
+        if ((arguments.length > 0)) {   // @205622, else -> 205713
+            r0 = ENUM(arguments[0]);
+            if (!(r0 == null)) {   // @205656, else -> 205713
+                var i = r0;
+                this[i] = arguments[0][i];
+                continue; // loop back to 205647
+            }
+        }
+    };
+    _global.FStyleFormat.prototype = new Object();
+    FStyleFormat.prototype.addListener = function () {
+        var arg = 0;
+        if ((arg < arguments.length)) {   // @205804, else -> 205980
+            var mcRef = arguments[arg];
+            this.listeners[arguments[arg]] = mcRef;
+            r0 = ENUM(this);
+            if (!(r0 == null)) {   // @205873, else -> 205965
+                var i = r0;
+                if (this.isAStyle(i)) {   // @205910, else -> 205960
+                    mcRef.updateStyleProperty(this, i.toString());
+                }
+                continue; // loop back to 205864
+            }
+            arg = (arg + 1);
+            continue; // loop back to 205784
+        }
+    };
+    FStyleFormat.prototype.removeListener = function (component) {
+        this.listeners[component] = undefined;
+        r0 = ENUM(this);
+        if (!(r0 == null)) {   // @206055, else -> 206247
+            var prop = r0;
+            if (this.isAStyle(prop)) {   // @206092, else -> 206242
+                if ((component.styleTable[prop].useGlobal == this.isGlobal)) {   // @206136, else -> 206242
+                    component.styleTable[prop].useGlobal = true;
+                    if (!this.isGlobal) {   // @206182, else -> 206205
+                    } else {
+                    }
+                    var globalStyleFormat[prop] = undefined;
+                    component.setStyleProperty(prop, value, true);
+                }
+            }
+            continue; // loop back to 206046
+        }
+        // left on stack: "value"
+    };
+    FStyleFormat.prototype.applyChanges = function () {
+        var count = 0;
+        r0 = ENUM(this.listeners);
+        if (!(r0 == null)) {   // @206310, else -> 206622
+            var i = r0;
+            var component = this.listeners[i];
+            if ((arguments.length > 0)) {   // @206371, else -> 206509
+                var j = 0;
+                if ((j < arguments.length)) {   // @206411, else -> 206504
+                    if (this.isAStyle(arguments[j])) {   // @206447, else -> 206489
+                        component.updateStyleProperty(this, arguments[j]);
+                    }
+                    j = (j + 1);
+                    continue; // loop back to 206391
+                }
+            } else {
+                r0 = ENUM(this);
+                if (!(r0 == null)) {   // @206525, else -> 206617
+                    var j = r0;
+                    if (this.isAStyle(j)) {   // @206562, else -> 206612
+                        component.updateStyleProperty(this, j.toString());
+                    }
+                    continue; // loop back to 206516
+                }
+            }
+            continue; // loop back to 206301
+        }
+    };
+    FStyleFormat.prototype.isAStyle = function (name) {
+        if (!this.nonStyles[name]) {   // @206672, else -> 206687
+        } else {
+        }
+        return false;
+        // left on stack: true
+    };
+
+######## _root DoInitAction sprite 90
+    FScrollBarClass = function () {
+        if ((this._height == 4)) {   // @208183, else -> 208193
+            return undefined;
+        }
+        this.init();
+        r0 = 0;
+        this.largeScroll = r0;
+        r0 = r0;
+        this.pageSize = r0;
+        r0 = r0;
+        this.maxPos = r0;
+        this.minPos = r0;
+        this.smallScroll = 1;
+        if (!this.horizontal) {   // @208327, else -> 208349
+        } else {
+        }
+        "width"[this._height] = this._width;
+        r0 = 100;
+        this._yscale = r0;
+        this._xscale = r0;
+        this.setScrollPosition(0);
+        this.tabEnabled = false;
+        if ((this._targetInstanceName.length > 0)) {   // @208470, else -> 208518
+            this.setScrollTarget(this._parent[this._targetInstanceName]);
+        }
+        this.tabChildren = false;
+        this.setSize(this.width);
+        // left on stack: this
+    };
+    FScrollBarClass.prototype = new FUIComponentClass();
+    FScrollBarClass.prototype.setHorizontal = function (flag) {
+        if ((this.horizontal && !flag)) {   // @208645, else -> 208693
+            this._xscale = 100;
+            this._rotation = 0;
+        } else {
+            if ((flag && !this.horizontal)) {   // @208721, else -> 208760
+                this._xscale = -100;
+                this._rotation = -90;
+            }
+        }
+        this.horizontal = flag;
+    };
+    FScrollBarClass.prototype.setScrollProperties = function (pSize, mnPos, mxPos) {
+        if (!this.enable) {   // @208833, else -> 208843
+            return undefined;
+        }
+        this.pageSize = pSize;
+        this.minPos = Math.max(mnPos, 0);
+        this.maxPos = Math.max(mxPos, 0);
+        this.scrollPosition = Math.max(this.minPos, this.scrollPosition);
+        this.scrollPosition = Math.min(this.maxPos, this.scrollPosition);
+        if ((!((this.maxPos - this.minPos) > 0))) {   // @209080, else -> 209416
+            this.scrollThumb_mc.removeMovieClip();
+            this.upArrow_mc.gotoAndStop(3);
+            this.downArrow_mc.gotoAndStop(3);
+            r0 = null;
+            this.downArrow_mc.onDragOut = r0;
+            r0 = r0;
+            this.downArrow_mc.onRelease = r0;
+            this.downArrow_mc.onPress = r0;
+            r0 = null;
+            this.upArrow_mc.onDragOut = r0;
+            r0 = r0;
+            this.upArrow_mc.onRelease = r0;
+            this.upArrow_mc.onPress = r0;
+            r0 = null;
+            this.scrollTrack_mc.onRelease = r0;
+            this.scrollTrack_mc.onPress = r0;
+            r0 = null;
+            this.scrollTrack_mc.onRollOut = r0;
+            this.scrollTrack_mc.onDragOut = r0;
+            this.scrollTrack_mc.useHandCursor = false;
+        } else {
+            var tmp = this.getScrollPosition();
+            this.upArrow_mc.gotoAndStop(1);
+            this.downArrow_mc.gotoAndStop(1);
+            r0 = this.startUpScroller;
+            this.upArrow_mc.onDragOver = r0;
+            this.upArrow_mc.onPress = r0;
+            r0 = this.stopScrolling;
+            this.upArrow_mc.onDragOut = r0;
+            this.upArrow_mc.onRelease = r0;
+            r0 = this.startDownScroller;
+            this.downArrow_mc.onDragOver = r0;
+            this.downArrow_mc.onPress = r0;
+            r0 = this.stopScrolling;
+            this.downArrow_mc.onDragOut = r0;
+            this.downArrow_mc.onRelease = r0;
+            r0 = this.startTrackScroller;
+            this.scrollTrack_mc.onDragOver = r0;
+            this.scrollTrack_mc.onPress = r0;
+            this.scrollTrack_mc.onRelease = this.stopScrolling;
+            this.scrollTrack_mc.onDragOut = this.stopScrolling;
+            this.scrollTrack_mc.onRollOut = this.stopScrolling;
+            this.scrollTrack_mc.useHandCursor = false;
+            this.attachMovie("ScrollThumb", "scrollThumb_mc", 3);
+            this.scrollThumb_mc._x = 0;
+            this.scrollThumb_mc._y = this.upArrow_mc._height;
+            this.scrollThumb_mc.onPress = this.startDragThumb;
+            this.scrollThumb_mc.controller = this;
+            r0 = this.stopDragThumb;
+            this.scrollThumb_mc.onReleaseOutside = r0;
+            this.scrollThumb_mc.onRelease = r0;
+            this.scrollThumb_mc.useHandCursor = false;
+            this.thumbHeight = ((this.pageSize / ((this.maxPos - this.minPos) + this.pageSize)) * this.trackSize);
+            this.thumbMid_mc = this.scrollThumb_mc.mc_sliderMid;
+            this.thumbTop_mc = this.scrollThumb_mc.mc_sliderTop;
+            this.thumbBot_mc = this.scrollThumb_mc.mc_sliderBot;
+            this.thumbHeight = Math.max(this.thumbHeight, 6);
+            this.midHeight = ((this.thumbHeight - this.thumbTop_mc._height) - this.thumbBot_mc._height);
+            this.thumbMid_mc._yScale = ((this.midHeight * 100) / this.thumbMid_mc._height);
+            this.thumbMid_mc._y = this.thumbTop_mc._height;
+            this.thumbBot_mc._y = (this.thumbTop_mc._height + this.midHeight);
+            this.scrollTop = this.scrollThumb_mc._y;
+            this.trackHeight = (this.trackSize - this.thumbHeight);
+            this.scrollBot = (this.trackHeight + this.scrollTop);
+            tmp = Math.min(tmp, this.maxPos);
+            this.setScrollPosition(Math.max(tmp, this.minPos));
+        }
+    };
+    FScrollBarClass.prototype.getScrollPosition = function () {
+        return this.scrollPosition;
+    };
+    FScrollBarClass.prototype.setScrollPosition = function (pos) {
+        this.scrollPosition = pos;
+        if ((!(this.scrollThumb_mc == undefined))) {   // @210739, else -> 210820
+            pos = Math.min(pos, this.maxPos);
+            pos = Math.max(pos, this.minPos);
+        }
+        this.scrollThumb_mc._y = ((((pos - this.minPos) * this.trackHeight) / (this.maxPos - this.minPos)) + this.scrollTop);
+        this.executeCallBack();
+    };
+    FScrollBarClass.prototype.setLargeScroll = function (lScroll) {
+        this.largeScroll = lScroll;
+    };
+    FScrollBarClass.prototype.setSmallScroll = function (sScroll) {
+        this.smallScroll = sScroll;
+    };
+    FScrollBarClass.prototype.setEnabled = function (enabledFlag) {
+        var wasEnabled = this.enable;
+        if ((enabledFlag && !wasEnabled)) {   // @211101, else -> 211282
+            this.enable = enabledFlag;
+            if ((!(this.textField == undefined))) {   // @211140, else -> 211180
+                this.setScrollTarget(this.textField);
+            } else {
+                this.setScrollProperties(this.pageSize, this.cachedMinPos, this.cachedMaxPos);
+                this.setScrollPosition(this.cachedPos);
+            }
+            this.clickFilter = undefined;
+        } else {
+            if ((!enabledFlag && wasEnabled)) {   // @211304, else -> 211516
+                this.textField.removeListener(this);
+                this.cachedPos = this.getScrollPosition();
+                this.cachedMinPos = this.minPos;
+                this.cachedMaxPos = this.maxPos;
+                if ((this.clickFilter == undefined)) {   // @211429, else -> 211487
+                    this.setScrollProperties(this.pageSize, 0, 0);
+                } else {
+                    this.clickFilter = true;
+                }
+                this.enable = enabledFlag;
+            }
+        }
+    };
+    FScrollBarClass.prototype.setSize = function (hgt) {
+        if ((this._height == 1)) {   // @211568, else -> 211578
+            return undefined;
+        }
+        this.width = hgt;
+        this.scrollTrack_mc._yscale = 100;
+        this.scrollTrack_mc._yscale = ((100 * this.width) / this.scrollTrack_mc._height);
+        if ((this.upArrow_mc == undefined)) {   // @211686, else -> 211912
+            this.attachMovie("UpArrow", "upArrow_mc", 1);
+            this.attachMovie("DownArrow", "downArrow_mc", 2);
+            r0 = this;
+            this.upArrow_mc.controller = r0;
+            this.downArrow_mc.controller = r0;
+            r0 = false;
+            this.downArrow_mc.useHandCursor = r0;
+            this.upArrow_mc.useHandCursor = r0;
+            r0 = 0;
+            this.upArrow_mc._y = r0;
+            this.upArrow_mc._x = r0;
+            this.downArrow_mc._x = 0;
+        }
+        this.scrollTrack_mc.controller = this;
+        this.downArrow_mc._y = (this.width - this.downArrow_mc._height);
+        this.trackSize = (this.width - (2 * this.downArrow_mc._height));
+        if ((!(this.textField == undefined))) {   // @212044, else -> 212076
+            this.onTextChanged();
+        } else {
+            this.setScrollProperties(this.pageSize, this.minPos, this.maxPos);
+        }
+    };
+    FScrollBarClass.prototype.scrollIt = function (inc, mode) {
+        var delt = this.smallScroll;
+        if ((!(inc == "one"))) {   // @212194, else -> 212261
+            if (!(this.largeScroll == 0)) {   // @212226, else -> 212248
+            } else {
+            }
+            this.largeScroll = this.pageSize;
+        }
+        var newPos = (this.getScrollPosition() + (mode * delt));
+        if ((newPos > this.maxPos)) {   // @212319, else -> 212344
+            newPos = this.maxPos;
+        } else {
+            if ((newPos < this.minPos)) {   // @212364, else -> 212384
+                newPos = this.minPos;
+            }
+        }
+        this.setScrollPosition(newPos);
+        // left on stack: "delt"
+    };
+    FScrollBarClass.prototype.startDragThumb = function () {
+        this.lastY = this._ymouse;
+        this.onMouseMove = this.controller.dragThumb;
+    };
+    FScrollBarClass.prototype.dragThumb = function () {
+        this.scrollMove = (this._ymouse - this.lastY);
+        this.scrollMove = (this.scrollMove + this._y);
+        if ((this.scrollMove < this.controller.scrollTop)) {   // @212608, else -> 212645
+            this.scrollMove = this.controller.scrollTop;
+        } else {
+            if ((this.scrollMove > this.controller.scrollBot)) {   // @212677, else -> 212709
+                this.scrollMove = this.controller.scrollBot;
+            }
+        }
+        this._y = this.scrollMove;
+        var c = this.controller;
+        c.scrollPosition = (Math.round((((c.maxPos - c.minPos) * (this._y - c.scrollTop)) / c.trackHeight)) + c.minPos);
+        this.controller.isScrolling = true;
+        updateAfterEvent();
+        this.controller.executeCallBack();
+    };
+    FScrollBarClass.prototype.stopDragThumb = function () {
+        this.controller.isScrolling = false;
+        this.onMouseMove = null;
+    };
+    FScrollBarClass.prototype.startTrackScroller = function () {
+        this.controller.trackScroller();
+        this.controller.scrolling = setInterval(this.controller, "scrollInterval", 500, "page", -1);
+    };
+    FScrollBarClass.prototype.scrollInterval = function (inc, mode) {
+        clearInterval(this.scrolling);
+        if ((inc == "page")) {   // @213149, else -> 213181
+            this.trackScroller();
+        } else {
+            this.scrollIt(inc, mode);
+        }
+        this.scrolling = setInterval(this, "scrollInterval", 35, inc, mode);
+    };
+    FScrollBarClass.prototype.trackScroller = function () {
+        if (((this.scrollThumb_mc._y + this.thumbHeight) < this._ymouse)) {   // @213327, else -> 213362
+            this.scrollIt("page", 1);
+        } else {
+            if ((this.scrollThumb_mc._y > this._ymouse)) {   // @213394, else -> 213424
+                this.scrollIt("page", -1);
+            }
+        }
+    };
+    FScrollBarClass.prototype.stopScrolling = function () {
+        this.controller.downArrow_mc.gotoAndStop(1);
+        this.controller.upArrow_mc.gotoAndStop(1);
+        clearInterval(this.controller.scrolling);
+    };
+    FScrollBarClass.prototype.startUpScroller = function () {
+        this.controller.upArrow_mc.gotoAndStop(2);
+        this.controller.scrollIt("one", -1);
+        this.controller.scrolling = setInterval(this.controller, "scrollInterval", 500, "one", -1);
+    };
+    FScrollBarClass.prototype.startDownScroller = function () {
+        this.controller.downArrow_mc.gotoAndStop(2);
+        this.controller.scrollIt("one", 1);
+        this.controller.scrolling = setInterval(this.controller, "scrollInterval", 500, "one", 1);
+    };
+    FScrollBarClass.prototype.setScrollTarget = function (tF) {
+        if ((tF == undefined)) {   // @213879, else -> 214074
+            this.textField.removeListener(this);
+            if (!this.horizontal) {   // @213938, else -> 213953
+            } else {
+            }
+            delete "vScroller".hScroller;
+            if ((!(this.textField.hScroller == undefined) && !(this.textField.vScroller == undefined))) {   // @214017, else -> 214074
+                this.textField.unwatch("text");
+                this.textField.unwatch("htmltext");
+            }
+        }
+        this.textField = undefined;
+        if ((!(tF instanceof TextField))) {   // @214102, else -> 214112
+            return undefined;
+        }
+        this.textField = tF;
+        if (!this.horizontal) {   // @214151, else -> 214166
+        } else {
+        }
+        "vScroller".hScroller = this;
+        this.onTextChanged();
+        this.onChanged = function () {
+            this.onTextChanged();
+        };
+        this.onScroller = function () {
+            if (!this.isScrolling) {   // @214275, else -> 214376
+                if (!this.horizontal) {   // @214294, else -> 214340
+                    this.setScrollPosition(this.textField.scroll);
+                } else {
+                    this.setScrollPosition(this.textField.hscroll);
+                }
+            }
+        };
+        this.textField.addListener(this);
+        this.textField.watch("text", this.callback);
+        this.textField.watch("htmlText", this.callback);
+        // left on stack: this.textField
+        // left on stack: this.textField
+    };
+    FScrollBarClass.prototype.callback = function (prop, oldVal, newVal) {
+        clearInterval(this.hScroller.synchScroll);
+        clearInterval(this.vScroller.synchScroll);
+        this.hScroller.synchScroll = setInterval(this.hScroller, "onTextChanged", 50);
+        this.vScroller.synchScroll = setInterval(this.vScroller, "onTextChanged", 50);
+        return newVal;
+    };
+    FScrollBarClass.prototype.onTextChanged = function () {
+        if ((!this.enable || (this.textField == undefined))) {   // @214749, else -> 214759
+            return undefined;
+        }
+        clearInterval(this.synchScroll);
+        if (this.horizontal) {   // @214796, else -> 214949
+            var pos = this.textField.hscroll;
+            this.setScrollProperties(this.textField._width, 0, this.textField.maxhscroll);
+            this.setScrollPosition(Math.min(pos, this.textField.maxhscroll));
+        } else {
+            var pos = this.textField.scroll;
+            var pageSize = (this.textField.bottomScroll - this.textField.scroll);
+            this.setScrollProperties(pageSize, 1, this.textField.maxscroll);
+            this.setScrollPosition(Math.min(pos, this.textField.maxscroll));
+        }
+    };
+    FScrollBarClass.prototype.executeCallBack = function () {
+        if ((this.textField == undefined)) {   // @215160, else -> 215192
+            super.executeCallBack();
+        } else {
+            if (this.horizontal) {   // @215205, else -> 215251
+                this.textField.hscroll = this.getScrollPosition();
+            } else {
+                this.textField.scroll = this.getScrollPosition();
+            }
+        }
+    };
+    Object.registerClass("FScrollBarSymbol", FScrollBarClass);
+
+######## _root frame 2 DoAction
+    local_so = SharedObject.getLocal("11up");
+    if (!local_so.data.volume) {   // @215706, else -> 215774
+        trace("No such object");
+        local_so.data.volume = true;
+        r0 = "";
+        playerName_str = r0;
+        local_so.data.name = r0;
+    } else {
+        trace("Object Exists");
+        volume_bool = local_so.data.volume;
+        trace(("volume_bool: " + volume_bool));
+        if (!volume_bool) {   // @215819, else -> 215844
+            volume_mc.gotoAndPlay("Off");
+        }
+        _level0.playerName_str = local_so.data.name;
+        local_so.flush(1000);
+    }
+    local_so.flush(1000);
+    sound_obj = new Object();
+    sound_obj.startUp = new Sound();
+    sound_obj.startUp.attachSound("startUp");
+    sound_obj.rackBreak = new Sound();
+    sound_obj.rackBreak.attachSound("Break");
+    sound_obj.bonus = new Sound();
+    sound_obj.bonus.attachSound("Bonus");
+    sound_obj.calculatingScore = new Sound();
+    sound_obj.calculatingScore.attachSound("calculatingScore");
+    sound_obj.ching = new Sound();
+    sound_obj.ching.attachSound("Ching");
+    sound_obj.gameOver = new Sound();
+    sound_obj.gameOver.attachSound("gameOver");
+    sound_obj.riff = new Sound();
+    sound_obj.riff.attachSound("in-gameRiff");
+    sound_obj.startUp.start(0, 999);
+    play_btn.onRelease = function () {
+        sound_obj.startUp.stop();
+        sound_obj.rackBreak.start();
+        local_so.data.name = _level0.playerName_str;
+        local_so.flush(1000);
+        gotoFrame(3);
+        play();
+    };
+    stop();
+
+######## button 161 on(release) key=0
+    volumeOff();
+
+######## button 163 on(release) key=0
+    volumeOn();
+
+######## sprite 164 frame 1 DoAction
+    function setGlobalVolume(level) {
+        trace(("Setting volume: " + level));
+        r0 = ENUM(_level0.sound_obj);
+        if (!(r0 == null)) {   // @233748, else -> 233803
+            i = r0;
+            _level0.sound_obj[i].setVolume(level);
+            continue; // loop back to 233739
+        }
+    }
+    function volumeOff() {
+        trace("volumeOff");
+        gotoFrame(2);
+    }
+    function volumeOn() {
+        trace("volumeOn");
+        gotoFrame(1);
+    }
+
+######## sprite 164 frame 1 DoAction
+    setGlobalVolume(100);
+    r0 = true;
+    _level0.volume_bool = r0;
+    _level0.local_so.data.volume = r0;
+    stop();
+
+######## sprite 164 frame 2 DoAction
+    setGlobalVolume(0);
+    r0 = false;
+    _level0.volume_bool = r0;
+    _level0.local_so.data.volume = r0;
+    stop();
+
+######## _root frame 3 DoAction
+    _global.RackClass = function () {
+        trace("Rack instantiated.");
+        this.buildRack();
+    };
+    RackClass.prototype.maxBall_int = 10;
+    RackClass.prototype.minBall_int = 1;
+    RackClass.prototype.racks_int = 5;
+    RackClass.prototype.rack_array = new Array();
+    RackClass.prototype.buildRack = function () {
+        if (this.rack_array.length) {   // @277129, else -> 277140
+            trace("Removing remaining balls.");
+        }
+        this.rack_array = new Array();
+        var rack = 0;
+        if ((rack < this.racks_int)) {   // @277199, else -> 277398
+            var baseRack_array = this.buildSimpleRack();
+            if ((baseRack_array.length > 0)) {   // @277254, else -> 277383
+                var ball_int = baseRack_array.splice(Math.floor((Math.random() * baseRack_array.length)), 1);
+                this.rack_array.push(ball_int[0]);
+                continue; // loop back to 277228
+            }
+            rack = (rack + 1);
+            continue; // loop back to 277179
+        }
+    };
+    RackClass.prototype.buildSimpleRack = function () {
+        var t_array = new Array();
+        var smallRack = this.minBall_int;
+        if ((!(smallRack > this.maxBall_int))) {   // @277478, else -> 277522
+            t_array.push(smallRack);
+            smallRack = (smallRack + 1);
+            continue; // loop back to 277457
+        }
+        return t_array;
+    };
+    RackClass.prototype.getBall = function () {
+        if (this.rack_array.length) {   // @277574, else -> 277645
+            var ball = this.rack_array.pop();
+            ballsLeft_int = this.getBallsLeft();
+            return ball;
+        } else {
+            return -1;
+        }
+    };
+    RackClass.prototype.getBallsLeft = function () {
+        return this.rack_array.length;
+    };
+
+######## _root frame 15 DoAction
+    function init() {
+        current_int = 0;
+        shortScore_int = 0;
+        roundOver_bool = false;
+        startTime_int = getClock();
+        selectedBall_array = new Array();
+        rack_obj = new RackClass();
+        grid_array = buildGrid();
+        drawGrid();
+        sound_obj.riff.start(0, 999);
+    }
+    function resetScore() {
+        score_int = 0;
+        elevens_int = 0;
+    }
+    function getScore() {
+        return score_int;
+    }
+    function changeScore(num) {
+        score_int = (score_int + num);
+        return getScore();
+    }
+    function getClock() {
+        return getTimer();
+    }
+    function getPointValue(t_mc) {
+        return t_mc.pointValue;
+    }
+    function getPipValue(t_mc) {
+        return t_mc.ballNum;
+    }
+    function addSelectedBall(t_mc) {
+        shortScore_int = (shortScore_int + getPointValue(t_mc));
+        selectedBall_array.push(t_mc);
+    }
+    function removeSelectedBall(t_mc) {
+        i = 0;
+        if ((i < selectedBall_array.length)) {   // @279589, else -> 279673
+            var ball_mc = selectedBall_array[i];
+            if ((ball_mc == t_mc)) {   // @279624, else -> 279658
+                selectedBall_array.splice(i, 1);
+            }
+            i = (i + 1);
+            continue; // loop back to 279569
+        }
+    }
+    function clearBalls() {
+        var i = 0;
+        if ((i < selectedBall_array.length)) {   // @279726, else -> 279846
+            var t_mc = selectedBall_array[i];
+            t_mc.halo_mc.gotoAndPlay("Off");
+            t_mc.ballNum = 0;
+            t_mc._selected = false;
+            t_mc.gotoAndStop(1);
+            i = (i + 1);
+            continue; // loop back to 279706
+        }
+        current_int = 0;
+        selectedBall_array = new Array();
+    }
+    function deselectAllBalls() {
+        var i = 0;
+        if ((i < selectedBall_array.length)) {   // @279938, else -> 280014
+            var t_mc = selectedBall_array[i];
+            t_mc.halo_mc.gotoAndPlay("Off");
+            t_mc._selected = false;
+            i = (i + 1);
+            continue; // loop back to 279918
+        }
+        current_int = 0;
+        selectedBall_array = new Array();
+    }
+    function buildGrid() {
+        var grid_array = new Array();
+        _level0.rows = 5;
+        _level0.cols = 6;
+        var i = 0;
+        if ((i < cols)) {   // @280145, else -> 280974
+            var row_array = new Array();
+            if (!(i === 0)) {   // @280187, else -> 280277
+                if (!(i === 1)) {   // @280207, else -> 280420
+                    if (!(i === 2)) {   // @280227, else -> 280546
+                        if (!(i === 3)) {   // @280247, else -> 280627
+                            if (!(i === 4)) {   // @280267, else -> 280770
+                            } else {
+                                var ii = 0;
+                                if ((ii < rows)) {   // @280306, else -> 280415
+                                    if ((ii % 2)) {   // @280327, else -> 280364
+                                        row_array.push(0);
+                                    } else {
+                                        row_array.push((0 - 1));
+                                    }
+                                    ii = (ii + 1);
+                                    continue; // loop back to 280292
+                                }
+                            } else {
+                                var ii = 0;
+                                if ((ii < (rows - 1))) {   // @280458, else -> 280505
+                                    row_array.push(0);
+                                    ii = (ii + 1);
+                                    continue; // loop back to 280435
+                                }
+                                row_array.push((0 - 1));
+                            } else {
+                                var ii = 0;
+                                if ((ii < rows)) {   // @280575, else -> 280622
+                                    row_array.push(0);
+                                    ii = (ii + 1);
+                                    continue; // loop back to 280561
+                                }
+                            } else {
+                                var ii = 0;
+                                if ((ii < rows)) {   // @280656, else -> 280765
+                                    if ((ii < 4)) {   // @280677, else -> 280714
+                                        row_array.push(0);
+                                    } else {
+                                        row_array.push((0 - 1));
+                                    }
+                                    ii = (ii + 1);
+                                    continue; // loop back to 280642
+                                }
+                            } else {
+                                var ii = 0;
+                                if ((ii < rows)) {   // @280799, else -> 280930
+                                    if (((ii == 1) || (ii == 3))) {   // @280842, else -> 280879
+                                        row_array.push(0);
+                                    } else {
+                                        row_array.push((0 - 1));
+                                    }
+                                    ii = (ii + 1);
+                                    continue; // loop back to 280785
+                                }
+                                goto 280935;
+                            }
+                        }
+                    }
+                }
+            }
+            grid_array.push(row_array);
+            i = (i + 1);
+            continue; // loop back to 280131
+        }
+        return grid_array;
+    }
+    function drawGrid() {
+        var clipLevel = 1;
+        var clipScale = 175;
+        var startX = 163;
+        var startY = 136;
+        var rowPoints = 500;
+        row = 0;
+        if ((row < grid_array.length)) {   // @281087, else -> 281670
+            var balls = grid_array[row].length;
+            ball = 0;
+            if ((ball < grid_array[row].length)) {   // @281156, else -> 281655
+                t_mc = attachMovie("00-box", (((row + "-") + ball) + "_mc"), clipLevel);
+                t_mc.row = row;
+                t_mc.ball = ball;
+                t_mc.isValid = isValid;
+                t_mc.checkBall = checkBall;
+                t_mc.getPipValue = getPipValue;
+                t_mc.pointValue = (rowPoints - (row * 100));
+                t_mc._x = startX;
+                t_mc._y = startY;
+                r0 = clipScale;
+                t_mc._yscale = r0;
+                t_mc._xscale = r0;
+                clipLevel = (clipLevel + 1);
+                if ((grid_array[row][ball] == -1)) {   // @281417, else -> 281467
+                    t_mc.ballNum = -1;
+                    t_mc.gotoAndStop(1);
+                } else {
+                    setBall(t_mc);
+                }
+                t_mc._y = (t_mc._y + ((t_mc._height / 2) * row));
+                t_mc._x = (t_mc._x + (t_mc._width * ball));
+                if ((row % 2)) {   // @281592, else -> 281640
+                    t_mc._x = (t_mc._x + (t_mc._width / 2));
+                }
+                ball = (ball + 1);
+                continue; // loop back to 281129
+            }
+            row = (row + 1);
+            continue; // loop back to 281067
+        }
+        setSpareBall();
+    }
+    function isValid() {
+        var tRow = (this.row + 1);
+        if ((this.row % 2)) {   // @281747, else -> 281796
+            var tBallOne = this.ball;
+            var tBallTwo = (this.ball + 1);
+        } else {
+            var tBallOne = this.ball;
+            var tBallTwo = (this.ball - 1);
+        }
+        var t1_mc = this._parent[(((tRow + "-") + tBallOne) + "_mc")];
+        var t2_mc = this._parent[(((tRow + "-") + tBallTwo) + "_mc")];
+        if (((t1_mc == undefined) && (t2_mc == undefined))) {   // @281948, else -> 281964
+            return true;
+        } else {
+            if ((t1_mc == undefined)) {   // @281976, else -> 282040
+                return ((t2_mc.ballNum == 0) || (t2_mc.ballNum == -1));
+            } else {
+                if ((t2_mc == undefined)) {   // @282052, else -> 282116
+                    return ((t1_mc.ballNum == 0) || (t1_mc.ballNum == -1));
+                } else {
+                    return (((t1_mc.ballNum == 0) || (t1_mc.ballNum == -1)) && ((t2_mc.ballNum == 0) || (t2_mc.ballNum == -1)));
+                }
+            }
+        }
+    }
+    function checkBall(t_mc) {
+        if (!roundOver_bool) {   // @282261, else -> 282896
+            var valid = t_mc.isValid();
+            if (valid) {   // @282297, else -> 282896
+                if (!(t_mc._selected == undefined)) {   // @282319, else -> 282360
+                    r0 = !t_mc._selected;
+                    t_mc._selected = r0;
+                } else {
+                    r0 = true;
+                    t_mc._selected = r0;
+                }
+                r0;
+                if (t_mc._selected) {   // @282397, else -> 282813
+                    current_int = (current_int + t_mc.getPipValue(t_mc));
+                    if ((current_int > 11)) {   // @282451, else -> 282514
+                        t_mc._selected = false;
+                        current_int = (current_int - t_mc.getPipValue(t_mc));
+                        return false;
+                    } else {
+                        if ((current_int < 11)) {   // @282530, else -> 282590
+                            t_mc.halo_mc.gotoAndStop("On");
+                            addSelectedBall(t_mc);
+                            return true;
+                        } else {
+                            t_mc.halo_mc.gotoAndStop("On");
+                            addSelectedBall(t_mc);
+                            changeScore(shortScore_int);
+                            shortScore_int = 0;
+                            clearBalls();
+                            elevens_int = (elevens_int + 1);
+                            sound_obj.rackBreak.start();
+                            if ((findTotalSlots() == 0)) {   // @282750, else -> 282786
+                                endTime_int = startTime_int;
+                                endRound(1);
+                            } else {
+                                checkSpareBallIsEmpty();
+                                return true;
+                            }
+                        }
+                    }
+                } else {
+                    t_mc.halo_mc.gotoAndStop("Off");
+                    removeSelectedBall(t_mc);
+                    current_int = (current_int - t_mc.getPipValue(t_mc));
+                    return false;
+                }
+            }
+        }
+        // left on stack: r0
+    }
+    function checkSpareBall(t_mc) {
+        if (!roundOver_bool) {   // @282931, else -> 283530
+            if (!(t_mc._selected == undefined)) {   // @282953, else -> 282994
+                r0 = !t_mc._selected;
+                t_mc._selected = r0;
+            } else {
+                r0 = true;
+                t_mc._selected = r0;
+            }
+            r0;
+            if (t_mc._selected) {   // @283031, else -> 283447
+                current_int = (current_int + t_mc.getPipValue(t_mc));
+                if ((current_int > 11)) {   // @283085, else -> 283148
+                    t_mc._selected = false;
+                    current_int = (current_int - t_mc.getPipValue(t_mc));
+                    return false;
+                } else {
+                    if ((current_int < 11)) {   // @283164, else -> 283224
+                        t_mc.halo_mc.gotoAndStop("On");
+                        addSelectedBall(t_mc);
+                        return true;
+                    } else {
+                        t_mc.halo_mc.gotoAndStop("On");
+                        addSelectedBall(t_mc);
+                        changeScore(shortScore_int);
+                        shortScore_int = 0;
+                        elevens_int = (elevens_int + 1);
+                        clearBalls();
+                        sound_obj.rackBreak.start();
+                        if ((findTotalSlots() == 0)) {   // @283384, else -> 283420
+                            endTime_int = startTime_int;
+                            endRound(1);
+                        } else {
+                            checkSpareBallIsEmpty();
+                            return true;
+                        }
+                    }
+                }
+            } else {
+                t_mc.halo_mc.gotoAndStop("Off");
+                removeSelectedBall(t_mc);
+                current_int = (current_int - t_mc.getPipValue(t_mc));
+                return false;
+            }
+        }
+        // left on stack: r0
+    }
+    function findOpenSlot() {
+        var row = 0;
+        if ((row < _level0.rows)) {   // @283585, else -> 283738
+            var ball = 0;
+            if ((ball < _level0.cols)) {   // @283625, else -> 283723
+                var t_mc = this[(((row + "-") + ball) + "_mc")];
+                if ((t_mc.ballNum == 0)) {   // @283691, else -> 283708
+                    return t_mc;
+                } else {
+                    ball = (ball + 1);
+                    continue; // loop back to 283605
+                }
+            }
+            row = (row + 1);
+            continue; // loop back to 283565
+        }
+    }
+    function deductForMoveUp() {
+        var row = 0;
+        if ((row < _level0.rows)) {   // @283796, else -> 283955
+            var ball = 0;
+            if ((ball < _level0.cols)) {   // @283836, else -> 283940
+                if (((this[(((row + "-") + ball) + "_mc")]).ballNum == 0)) {   // @283893, else -> 283925
+                    return (500 - (row * 100));
+                } else {
+                    ball = (ball + 1);
+                    continue; // loop back to 283816
+                }
+            }
+            row = (row + 1);
+            continue; // loop back to 283776
+        }
+    }
+    function findTotalSlots() {
+        var totalSlots = 0;
+        var row = 0;
+        if ((row < _level0.rows)) {   // @284027, else -> 284178
+            var ball = 0;
+            if ((ball < _level0.cols)) {   // @284067, else -> 284163
+                var t_mc = this[(((row + "-") + ball) + "_mc")];
+                if ((t_mc.ballNum > 0)) {   // @284133, else -> 284148
+                    totalSlots = (totalSlots + 1);
+                }
+                ball = (ball + 1);
+                continue; // loop back to 284047
+            }
+            row = (row + 1);
+            continue; // loop back to 284007
+        }
+        return totalSlots;
+    }
+    function setSpareBall() {
+        if (spare_mc._selected) {   // @284218, else -> 284314
+            spare_mc.halo_mc.gotoAndPlay("Off");
+            spare_mc._selected = false;
+            removeSelectedBall(spare_mc);
+            current_int = (current_int - spare_mc.getPipValue(spare_mc));
+        }
+        deselectAllBalls();
+        if ((!(spare_mc.ballNum == 0))) {   // @284357, else -> 284387
+            score_int = (score_int - deductForMoveUp());
+        }
+        if ((rack_obj.getBallsLeft() > 0)) {   // @284422, else -> 284505
+            var openSlot = findOpenSlot();
+            openSlot.ballNum = spare_mc.ballNum;
+            openSlot.gotoAndStop((openSlot.ballNum + 1));
+        }
+        spare_mc.ballNum = rack_obj.getBall();
+        spare_mc.gotoAndStop((spare_mc.ballNum + 1));
+        spare_mc.checkBall = checkSpareBall;
+        spare_mc.getPipValue = getPipValue;
+        spare_mc.pointValue = 0;
+    }
+    function setBall(t_mc) {
+        t_mc.ballNum = rack_obj.getBall();
+        t_mc.gotoAndStop((t_mc.ballNum + 1));
+    }
+    function endRound(isDone_int) {
+        trace((("endRound(" + isDone_int) + ")"));
+        sound_obj.riff.stop();
+        roundOver_bool = true;
+        if (!(isDone_int === 0)) {   // @284812, else -> 284862
+            if (!(isDone_int === 1)) {   // @284832, else -> 284964
+                if (!(isDone_int === 2)) {   // @284852, else -> 285057
+                } else {
+                    sound_obj.calculatingScore.start();
+                    bonusTime_int = Math.floor((roundTime_int - ((getTimer() - startTime_int) / 1000)));
+                    elevens_interval = setInterval(countElevens, 500);
+                } else {
+                    bonusPlaying_bool = false;
+                    holder_mc.attachMovie("bonusScreen", "t_mc", 10000);
+                    sound_obj.bonus.start();
+                    bonus_interval = setInterval(addBonus, 3250);
+                } else {
+                    bonusTime_int = 0;
+                    sound_obj.calculatingScore.start();
+                    elevens_interval = setInterval(countElevens, 500);
+                    goto 285130;
+                }
+            }
+        }
+    }
+    function addBonus() {
+        if (!bonusPlaying_bool) {   // @285154, else -> 285172
+            bonusPlaying_bool = true;
+        } else {
+            holder_mc.unloadMovie();
+            clearInterval(bonus_interval);
+            score_int = (score_int + 10000);
+            sound_obj.ching.start();
+            endRound(0);
+        }
+    }
+    function countElevens() {
+        if ((elevens_int == 0)) {   // @285319, else -> 285372
+            clearInterval(elevens_interval);
+            timerBonus_interval = setInterval(timerBonus, 500);
+        } else {
+            elevens_int = (elevens_int - 1);
+            sound_obj.ching.start();
+            score_int = (score_int + 1000);
+        }
+    }
+    function timerBonus() {
+        if ((bonusTime_int > 0)) {   // @285466, else -> 285598
+            sound_obj.ching.start();
+            score_int = (score_int + (100 * bonusTime_int));
+            timer_mc.gotoAndStop(1);
+            bonusTime_int = 0;
+            clearInterval(timerBonus_interval);
+            nextRound();
+        } else {
+            clearInterval(timerBonus_interval);
+            nextRound();
+        }
+    }
+    function nextRound() {
+        round_int = (round_int + 1);
+        if (((!extraRoundPlayed && !(score_int < 75000)) && (round_int == 3))) {   // @285714, else -> 285766
+            extraRoundPlayed = true;
+            round_int = (round_int - 1);
+            round_str = "Bonus";
+            init();
+        } else {
+            if ((round_int == 3)) {   // @285782, else -> 285863
+                sound_obj.gameOver.start();
+                holder_mc.attachMovie("playAgainScreen", "t_mc", 1000);
+                round_int = "Game Over";
+                extraRoundPlayed = false;
+            } else {
+                round_str = round_int;
+                init();
+            }
+        }
+    }
+    function checkSpareBallIsEmpty() {
+        if ((spare_mc.ballNum == 0)) {   // @285943, else -> 285964
+            setSpareBall();
+        }
+    }
+    function clearBallsStillStanding() {
+        var row = 0;
+        if ((row < _level0.rows)) {   // @286030, else -> 286231
+            var ball = 0;
+            if ((ball < _level0.cols)) {   // @286070, else -> 286216
+                var t_mc = this[(((row + "-") + ball) + "_mc")];
+                if ((t_mc.ballNum > 0)) {   // @286136, else -> 286201
+                    t_mc.ballNum = 0;
+                    t_mc.gotoAndStop((t_mc.ballNum + 1));
+                }
+                ball = (ball + 1);
+                continue; // loop back to 286050
+            }
+            row = (row + 1);
+            continue; // loop back to 286010
+        }
+        spare_mc.ballNum = 0;
+        spare_mc.gotoAndStop((spare_mc.ballNum + 1));
+    }
+
+######## _root frame 15 DoAction
+    rack_btn.onRelease = function () {
+        if ((!_level0.roundOver_bool && (rack_obj.getBallsLeft() > 0))) {   // @286815, else -> 286864
+            sound_obj.rackBreak.start();
+            setSpareBall();
+        }
+    };
+    timer_mc.onEnterFrame = function () {
+        if (!_level0.roundOver_bool) {   // @286898, else -> 287180
+            var actualTimeElapsed = ((getTimer() - _level0.startTime_int) / 1000);
+            var timeRemaining = (_level0.startTime_int - Math.floor(actualTimeElapsed));
+            var targetFrame = Math.ceil(((actualTimeElapsed / _level0.roundTime_int) * this._totalFrames));
+            if ((!(actualTimeElapsed < _level0.roundTime_int))) {   // @287044, else -> 287156
+                r0 = (_level0.startTime_int + (roundTime_int * 1000));
+                _level0.startTime_int = r0;
+                _level0.endTime_int = r0;
+                _level0.endRound(2);
+                this.gotoAndStop(targetFrame);
+            } else {
+                this.goToAndStop(targetFrame);
+            }
+        }
+    };
+    takeScore_btn.onRelease = function () {
+        if (!_level0.roundOver_bool) {   // @287214, else -> 287259
+            _level0.endTime_int = getTimer();
+            _level0.endRound(0);
+        }
+    };
+    force_btn.onRelease = function () {
+        trace("force");
+        var row = 0;
+        if ((row < _level0.rows)) {   // @287320, else -> 287578
+            var ball = 0;
+            if ((ball < _level0.cols)) {   // @287360, else -> 287563
+                var t_mc = _level0[(((row + "-") + ball) + "_mc")];
+                if (((row == 0) && (ball == 1))) {   // @287443, else -> 287453
+                } else {
+                    if ((!(t_mc.ballNum == -1))) {   // @287476, else -> 287548
+                        t_mc.ballNum = 0;
+                        t_mc.gotoAndStop((t_mc.ballNum + 1));
+                        trace(t_mc);
+                    }
+                }
+                ball = (ball + 1);
+                continue; // loop back to 287340
+            }
+            row = (row + 1);
+            continue; // loop back to 287300
+        }
+    };
+    roundTime_int = 60;
+    resetScore();
+    round_int = 1;
+    round_str = String(round_int);
+    extraRoundPlayed = false;
+    createEmptyMovieClip("holder_mc", 1000);
+    trace(("Holder: " + holder_mc));
+    init();
+
+######## sprite 195 frame 1 DoAction
+    stop();
+
+######## _root frame 16 DoAction
+    stop();

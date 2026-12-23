@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>11up</title>
+    <style>
+        html, body { height: 100%; margin: 0; background: #000; }
+        body { display: grid; place-items: center; overflow: hidden; }
+        #stage {
+            position: relative;
+            width: min(100vw, 100vh * 600 / 440, 1200px);
+            aspect-ratio: 600 / 440;
+            container-type: inline-size;
+        }
+        #screen { display: block; width: 100%; height: 100%; touch-action: manipulation; user-select: none; }
+        /* Same box as the SWF's playerName_txt field, as fractions of the 600x440 stage. */
+        #player-name {
+            position: absolute;
+            left: 45.49%; top: 92.56%; width: 41.17%; height: 5.72%;
+            box-sizing: border-box; margin: 0; padding: 0 .3cqw;
+            border: 1px solid #000; border-radius: 0; background: #fff; color: #000;
+            font: 3cqw/1 Impact, "Arial Narrow", sans-serif;
+        }
+        #player-name[hidden] { display: none; }
+    </style>
+</head>
+<body>
+    <div id="stage">
+        <canvas id="screen" role="img" aria-label="11up, a game of clearing pool balls in groups that add up to eleven"></canvas>
+        <input id="player-name" type="text" maxlength="25" aria-label="Your name" autocomplete="nickname">
+    </div>
+    <script src="js/assets.js"></script>
+    <script src="js/flash.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
