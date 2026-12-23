@@ -38,8 +38,10 @@
             if (!e.rack.length) return e;
             e.balls.forEach(function (b) { b.selected = false; });
             var open = e.balls.find(function (b) { return !b.spare && !b.num; });
-            if (open && spare.num) { open.num = spare.num; e.score -= worth(open); }
+            var old = spare.num;
             drawBall(e);
+            if (open) { open.num = old; e.score -= worth(open); }
+            else { e.rack.unshift(old); e.score -= 100; }
             return e;
         }
         var ball = e.balls[i];
@@ -64,7 +66,7 @@
             score: [want.score - before.score, got.score - before.score],
             elevens: [want.elevens, got.elevens],
             balls: [JSON.stringify(want.balls), JSON.stringify(got.balls)],
-            rack: [want.rack.length, got.rack.length]
+            rack: [want.rack.join(), got.rack.join()]
         };
         report.actions++;
         Object.keys(checks).forEach(function (k) {

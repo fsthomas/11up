@@ -9,6 +9,7 @@
     var RACKS = 5;                  // the rack holds 5 shuffled sets of balls 1-10
     var ROUND_SECONDS = 60;
     var TABLE_CLEARED = 10000;
+    var FULL_TABLE_COST = 100;      // rack clicked with no open spot: same price as the cheapest row
     var PER_ELEVEN = 1000;
     var PER_SECOND_LEFT = 100;
     var BONUS_ROUND_AT = 75000;
@@ -47,7 +48,7 @@
     P.initRound = function (now) {
         this.current = 0;
         this.selected = [];
-        this.startedAt = now;
+        this.startedAt = this.now = now;
         this.timerFrame = 1;
         this.phase = 'playing';
         this.rack = this.buildRack();
@@ -129,13 +130,20 @@
         this.selected = [];
         this.current = 0;
 
-        // Highest free slot. If the table is full the ball is simply lost, free of charge.
-        var open = this.slots.find(function (s) { return s.num === 0; });
-        if (open && this.spare.num > 0 && this.rack.length) {
-            this.score -= open.points;
-            open.num = this.spare.num;
-        }
+        var old = this.spare.num;
         this.spare.num = this.rack.length ? this.rack.pop() : 0;
+        if (!old) return;
+
+        // The old ball takes the highest open spot, or goes to the bottom of the rack if the table
+        // is full. (The SWF threw it away, free of charge.)
+        var open = this.slots.find(function (s) { return s.num === 0; });
+        if (open) {
+            open.num = old;
+            this.score -= open.points;
+        } else {
+            this.rack.unshift(old);
+            this.score -= FULL_TABLE_COST;
+        }
     };
 
     P.secondsElapsed = function (now) { return (now - this.startedAt) / 1000; };
@@ -143,6 +151,7 @@
     P.tableCleared = function () {
         this.sound.stopAll();
         this.phase = 'cleared';
+        this.secondsLeft = Math.floor(ROUND_SECONDS - this.secondsElapsed(this.now));     // stop the clock here
         this.sound.start('Bonus');
         this.nextAt = null;             // scheduled by the next tick
         this.wait = CLEARED_SCREEN_MS;
@@ -163,6 +172,7 @@
 
     /** Call every frame with a millisecond clock. */
     P.tick = function (now) {
+        this.now = now;
         if (this.phase === 'playing') {
             var t = this.secondsElapsed(now);
             if (t >= ROUND_SECONDS) {
@@ -180,8 +190,7 @@
 
         if (this.phase === 'cleared') {
             this.score += TABLE_CLEARED;
-            // The clock kept running behind the celebration, exactly as in the original.
-            this.beginTally(Math.floor(ROUND_SECONDS - this.secondsElapsed(now)));
+            this.beginTally(this.secondsLeft);
             this.sound.start('Ching');
         } else if (this.phase === 'elevens') {
             if (this.elevens > 0) {

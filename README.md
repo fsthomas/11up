@@ -24,9 +24,6 @@ In `decompiled.as.txt`, `if (...) { ... continue; // loop back }` is a `for`/`wh
 - The list shows the top 10 (not 25), without a scroll bar, and highlights a score you just set.
 - Only balls you can currently click glow on hover; the original lit up every ball.
 - Only the balls you clear score. The original also paid out balls you had unselected, or dropped by clicking the rack.
+- Clicking the rack while the table is full costs 100 points and puts the ball at the bottom of the rack. The original threw it away for free.
+- Clearing the table stops the clock at once. In the original it ran on behind the bonus screen, eating into the time bonus.
 - There is no preloader.
-
-## Original quirks kept
-
-- Clicking the rack while the table is full discards the current ball at no cost.
-- After clearing the table, the clock keeps running behind the bonus screen, which trims the time bonus.
